@@ -239,20 +239,41 @@
   /* =====================================================================
    * PHẦN 2 – XÂY KHO NỘI DUNG TỪ DỮ LIỆU CỦA WEB
    * ===================================================================== */
+  function norm(t) { return String(t == null ? '' : t).replace(/[\s\u00a0]+/g, ' ').trim(); }
+  function plain(html) { return norm(String(html || '').replace(/<[^>]+>/g, ' ')); }
   function blocks(html) {
-    var d = new DOMParser().parseFromString('<body>' + (html || '') + '</body>', 'text/html').body, out = [];
-    [].forEach.call(d.querySelectorAll('script,style'), function (x) { x.remove(); });
-    [].forEach.call(d.querySelectorAll('br'), function (x) { x.replaceWith('\n'); });
-    var sel = 'h1,h2,h3,h4,p,li,div,td';
-    [].forEach.call(d.querySelectorAll(sel), function (e) {
-      if (e.querySelector(sel)) return;
-      (e.textContent || '').split(/\n+/).forEach(function (t) {
-        t = t.replace(/[ \t\r\f\v]+/g, ' ').trim();
+    try {
+      var d = new DOMParser().parseFromString('<body>' + (html || '') + '</body>', 'text/html').body, out = [], doc = d.ownerDocument;
+      [].forEach.call(d.querySelectorAll('script,style'), function (x) { x.remove(); });
+      [].forEach.call(d.querySelectorAll('br'), function (x) { x.replaceWith(' '); });
+      /* bảng: mỗi hàng thành một dòng "Tên cột: giá trị; Tên cột: giá trị" */
+      [].forEach.call(d.querySelectorAll('table'), function (tb) {
+        var rows = [].map.call(tb.querySelectorAll('tr'), function (tr) {
+          return [].map.call(tr.children, function (c) { return norm(c.textContent); });
+        }).filter(function (r) { return r.some(Boolean); });
+        var lines = [];
+        if (rows.length > 1) {
+          var head = rows[0];
+          rows.slice(1).forEach(function (r) {
+            lines.push(r.map(function (c, j) { return c ? (head[j] ? head[j] + ': ' : '') + c : ''; }).filter(Boolean).join('; '));
+          });
+        } else rows.forEach(function (r) { lines.push(r.filter(Boolean).join(' – ')); });
+        var wrap = doc.createElement('div');
+        lines.forEach(function (t) { var p = doc.createElement('p'); p.textContent = t; wrap.appendChild(p); });
+        tb.replaceWith(wrap);
+      });
+      var sel = 'h1,h2,h3,h4,p,li,div';
+      [].forEach.call(d.querySelectorAll(sel), function (e) {
+        if (e.querySelector(sel)) return;
+        var t = norm(e.textContent);
         if (t) out.push(e.tagName === 'LI' ? '• ' + t : t);
       });
-    });
-    if (!out.length) { var t = (d.textContent || '').replace(/\s+/g, ' ').trim(); if (t) out.push(t); }
-    return out;
+      if (!out.length) { var t0 = norm(d.textContent); if (t0) out.push(t0); }
+      return out;
+    } catch (err) {
+      var t1 = plain(html);
+      return t1 ? [t1] : [];
+    }
   }
   function passages(bl) {
     var out = [], i = 0, res = [];
@@ -388,7 +409,7 @@
   }
 
   function doAsk(q) {
-    if (chips) chips.hidden = true;
+    if (chips) { chips.hidden = true; chips.style.display = 'none'; }
     add('me', q);
     var b = add('ai', THINK);
     var go = loaded ? Promise.resolve() : load();
@@ -402,7 +423,9 @@
     }).then(function (t) {
       b.textContent = t;
       hist.push({ role: 'user', content: q }, { role: 'assistant', content: t });
-      log.scrollTop = log.scrollHeight;
+      var lr = log.getBoundingClientRect(), br = b.getBoundingClientRect();
+      if (br.height > lr.height - 16) log.scrollTop += br.top - lr.top - 8;
+      else log.scrollTop = log.scrollHeight;
     }).catch(function () {
       b.textContent = 'Xin lỗi, mình chưa trả lời được lúc này. Bạn thử lại sau nhé. Nếu cần giúp đỡ gấp, hãy gọi 111.';
     });

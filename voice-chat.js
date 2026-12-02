@@ -151,6 +151,8 @@
       .replace(/^\(Nguồn:[^\n]*\)\s*$/gm, '')               // bỏ dòng "(Nguồn: ...)"
       .replace(/^(Theo mục|Ngoài ra, ở mục)[^\n]*:\n/gm, '')
       .replace(/https?:\/\/\S+/g, '')
+      .replace(/([^.!?…:;,\n])[ \t]*\n+[ \t]*/g, '$1. ') // hết dòng không có dấu câu thì ngắt như hết câu
+      .replace(/\n+/g, ' ')
       .replace(/[«»‹›*_#`~•]/g, ' ')
       .replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}\u{FE0F}]/gu, '')
       .replace(/[ \t]+/g, ' ')
