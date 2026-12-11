@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>AN TOÀN MẠNG HỌC ĐƯỜNG</title>
 <meta name="description" content="Dự án KHKT Trường THPT Trường Chinh: học liệu số, quy tắc 4C và thử thách 7 ngày giúp học sinh dùng mạng xã hội an toàn, tự tin và văn minh.">
-<meta name="theme-color" content="#1E3A8A">
+<meta name="theme-color" content="#8DB9F0">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ctext y=%27.9em%27 font-size=%2790%27%3E%F0%9F%9B%A1%EF%B8%8F%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -112,6 +112,90 @@ a.vid{text-decoration:none}
 .rich{min-height:180px;border:1px solid var(--line);border-radius:10px;padding:10px;background:var(--surface);color:var(--ink)}.rich img,.mb img,.page img{max-width:100%}
 .qb{border:1px dashed var(--line);border-radius:12px;padding:12px;display:grid;gap:8px}
 .page p{margin:6px 0 0}
+</style>
+<style id="theme-pastel">
+/* ===== BẢNG MÀU PASTEL: #8DB9F0 (xanh) · #E9E8F8 (tím nhạt) · #F5B69E (cam đào) ===== */
+:root{
+  --brand:#8DB9F0;--brand-ink:#14284B;--peach:#F5B69E;--peach-ink:#3B1E0F;
+  --bg:#E9E8F8;--surface:#FFFFFF;--soft:#F1F0FB;--ink:#1B2540;--mute:#4A5273;--line:#D3D2EA;
+  --blue:#2F5E9E;--navy:#22407A;--cyan:#F5B69E;--amber:#F5B69E;--on-amber:#3B1E0F;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){--bg:#1B1D33;--surface:#25283F;--soft:#2E3250;--ink:#EEF0FA;--mute:#B3B8D2;--line:#383C5E;--blue:#8DB9F0;--navy:#BBD5F7}
+}
+:root[data-theme="dark"]{--bg:#1B1D33;--surface:#25283F;--soft:#2E3250;--ink:#EEF0FA;--mute:#B3B8D2;--line:#383C5E;--blue:#8DB9F0;--navy:#BBD5F7}
+
+.brand i{background:linear-gradient(135deg,var(--brand),var(--peach));color:var(--brand-ink)}
+header{box-shadow:0 2px 10px rgba(80,90,150,.10)}
+
+.hero{background:linear-gradient(135deg,#8DB9F0 0%,#B9CCF3 55%,#F5B69E 100%);color:var(--brand-ink)}
+.hero h1{color:var(--brand-ink)}
+.hero p.sub{color:#1F3358}
+.slider{background:rgba(255,255,255,.45);border-color:rgba(255,255,255,.7)}
+.slide span{color:#1F3358}
+.arrow{background:rgba(255,255,255,.95);color:var(--brand-ink)}
+.btn.blue{background:#fff;color:var(--brand-ink)}
+
+.btn.main{background:var(--brand);color:var(--brand-ink)}
+.btn.main:hover{background:#7BAAE6}
+.btn.amber{background:var(--peach);color:var(--peach-ink)}
+.btn.amber:hover{background:#F0A68A}
+.btn.line{color:var(--blue);border-color:var(--blue)}
+.tabb.on{background:var(--brand);border-color:var(--brand);color:var(--brand-ink)}
+.day .dn{background:var(--brand);color:var(--brand-ink)}
+
+.card{box-shadow:0 4px 14px rgba(80,90,150,.08)}
+.c4 .card .ic .en{color:var(--navy)}
+.c4 .card:hover{background:var(--brand);border-color:var(--brand)}
+.c4 .card:hover h3,.c4 .card:hover p,.c4 .card:hover .ic .en{color:var(--brand-ink)}
+.fc .b{background:var(--brand);color:var(--brand-ink)}
+.fc .b .hint{color:#1F3358}
+.vid{background:linear-gradient(135deg,#8DB9F0,#F5B69E);color:var(--brand-ink)}
+
+.ph{background:var(--brand);color:var(--brand-ink)}
+.ph button{color:var(--brand-ink)}
+.m.me{background:var(--brand);color:var(--brand-ink)}
+#cf button{background:var(--brand);color:var(--brand-ink)}
+.bot{box-shadow:0 8px 22px rgba(141,185,240,.55)}
+.fab{color:var(--navy)}
+
+footer{background:#263A63;color:#E9E8F8}
+footer a{color:var(--peach)}
+
+/* ===== TRÌNH ĐỌC CẨM NANG ===== */
+.rd{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:14px;box-shadow:0 4px 14px rgba(80,90,150,.08);margin-bottom:8px}
+.rd-bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.rd-bar .btn{padding:8px 16px;font-size:14px}
+.rd-bar .btn:disabled{opacity:.45;cursor:not-allowed}
+.rd-go{display:inline-flex;align-items:center;gap:6px;font-size:14px;color:var(--mute);font-weight:600}
+.rd-go select{padding:7px 10px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:600 14px "Be Vietnam Pro",system-ui,sans-serif;max-width:46vw}
+.rd-sp{flex:1 1 0;min-width:4px}
+.rd-zoom{display:inline-flex;align-items:center;gap:6px}
+.rd-ic{width:34px;height:34px;border-radius:50%;border:1.5px solid var(--blue);background:transparent;color:var(--blue);font:700 18px/1 "Be Vietnam Pro",system-ui,sans-serif;cursor:pointer;display:grid;place-items:center;padding:0}
+.rd-ic:hover:not(:disabled){background:var(--soft)}
+.rd-ic:disabled{opacity:.4;cursor:not-allowed}
+.rd-z{min-width:48px;text-align:center;font-size:14px;font-weight:600;color:var(--mute)}
+.rd-hint{margin:10px 2px 8px;font-size:13px;color:var(--mute)}
+.rd-stage{position:relative;overflow:auto;background:var(--soft);border-radius:12px;padding:16px;min-height:220px;-webkit-overflow-scrolling:touch;touch-action:pan-x pan-y}
+.rd-spread{display:flex;width:max-content;margin:0 auto;box-shadow:0 10px 30px rgba(40,50,110,.22);border-radius:4px;background:#fff;animation:rdfade .25s ease}
+.rd-spread canvas{display:block;background:#fff}
+.rd-spread canvas + canvas{border-left:1px solid #E3E2F2}
+@keyframes rdfade{from{opacity:.25}to{opacity:1}}
+@media (prefers-reduced-motion:reduce){.rd-spread{animation:none}}
+.rd-status{margin-top:8px;text-align:center;font-size:13px;color:var(--mute)}
+.rd-msg{padding:26px 12px;text-align:center;color:var(--mute)}
+.rd-fb{display:grid;gap:10px}
+.rd-fb iframe{width:100%;height:min(75vh,720px);border:0;border-radius:12px;background:#fff}
+.rd-det{margin-top:14px}
+.rd-det summary{cursor:pointer;font-weight:700;color:var(--navy);padding:8px 0}
+.rd:fullscreen,.rd.rd-full{position:fixed;inset:0;z-index:200;margin:0;border-radius:0;border:0;display:flex;flex-direction:column;background:var(--bg);padding:12px;padding-top:calc(12px + env(safe-area-inset-top,0px));padding-bottom:calc(12px + env(safe-area-inset-bottom,0px))}
+.rd:fullscreen .rd-stage,.rd.rd-full .rd-stage{flex:1 1 auto;min-height:0}
+@media (max-width:560px){
+  .rd{padding:10px}
+  .rd-bar .btn{padding:8px 12px}
+  .rd-go span{display:none}
+  .rd-stage{padding:8px}
+}
 </style>
 </head>
 <body>
@@ -521,6 +605,8 @@ if(SB){$("#lu").placeholder="Email quản trị";$("#lu").type="email";if(TOKEN)
 #xtra .btn:disabled{opacity:.45;cursor:not-allowed}
 .c4 .ic{display:flex;align-items:center;gap:10px}
 .c4 .ic .en{font-size:15px;font-weight:700;letter-spacing:.12em;color:#1E3A8A}
+.c4 .card .ic .en{color:var(--navy)}
+.c4 .card:hover .ic .en{color:var(--brand-ink)}
 </style>
 <script>
 (function(){
@@ -669,6 +755,434 @@ if(ls)new MutationObserver(function(){if(ls.textContent.indexOf("Google Forms")>
 })();
 </script>
 <!-- ===== KẾT THÚC ĐOẠN BỔ SUNG ===== -->
+
+<!-- ===== TRÌNH ĐỌC CẨM NANG (giống video mẫu) =====
+     Muốn đọc thẳng file PDF của bạn: đặt file "camnang.pdf" cùng thư mục với index.html.
+     Nếu không có, trình đọc thử liên kết PDF trong trang Quản trị, rồi bản Heyzine,
+     và cuối cùng tự chuyển sang bản lật trang Heyzine. -->
+<script>window.CAMNANG_PDF = "camnang.pdf";</script>
+<script>
+(function () {
+  "use strict";
+
+  var VER = "3.11.174";
+  var BASE = "https://cdn.jsdelivr.net/npm/pdfjs-dist@" + VER;
+  var LIB = BASE + "/build/pdf.min.js";
+  var WORKER = BASE + "/build/pdf.worker.min.js";
+  var CMAP = BASE + "/cmaps/";
+  var DEFAULT_PDF = "https://cdnm.heyzine.com/files/uploaded/v3/60e3f1e8124fcdbd2dc7afdadcb3e9f7806a7cb9.pdf";
+  var FLIP = window.CAMNANG_FLIPBOOK || "https://heyzine.com/flip-book/60e3f1e812.html";
+  var ZOOMS = [0.5, 0.75, 1, 1.25, 1.5, 2, 2.5, 3];
+
+  function el(tag, cls, text) {
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text != null) e.textContent = text;
+    return e;
+  }
+  function z2(n) { return (n < 10 ? "0" : "") + n; }
+  function absUrl(u) { try { return new URL(u, location.href).href; } catch (e) { return u; } }
+
+  var libP = null;
+  function loadLib() {
+    if (window.pdfjsLib) {
+      if (!window.pdfjsLib.GlobalWorkerOptions.workerSrc) window.pdfjsLib.GlobalWorkerOptions.workerSrc = WORKER;
+      return Promise.resolve(window.pdfjsLib);
+    }
+    if (!libP) {
+      libP = new Promise(function (res, rej) {
+        var s = document.createElement("script");
+        s.src = LIB;
+        s.onload = function () {
+          if (!window.pdfjsLib) { rej(new Error("pdfjs")); return; }
+          window.pdfjsLib.GlobalWorkerOptions.workerSrc = WORKER;
+          res(window.pdfjsLib);
+        };
+        s.onerror = function () { libP = null; rej(new Error("pdfjs-load")); };
+        document.head.appendChild(s);
+      });
+    }
+    return libP;
+  }
+
+  function adminUrl() {
+    var a = document.querySelectorAll(".dlb");
+    for (var i = 0; i < a.length; i++) {
+      var h = a[i].getAttribute("href") || "";
+      if (/^https?:\/\//.test(h)) return h;
+    }
+    return "";
+  }
+  function candidates() {
+    var c = [];
+    if (window.CAMNANG_PDF) c.push(absUrl(window.CAMNANG_PDF));
+    var a = adminUrl();
+    if (a && c.indexOf(a) < 0) c.push(a);
+    if (c.indexOf(DEFAULT_PDF) < 0) c.push(DEFAULT_PDF);
+    return c;
+  }
+  function waitAdmin(ms) {
+    return new Promise(function (res) {
+      var t0 = Date.now();
+      (function tick() {
+        if (adminUrl() || Date.now() - t0 > ms) res(); else setTimeout(tick, 150);
+      })();
+    });
+  }
+  function openFirst(list) {
+    var i = 0;
+    function next() {
+      if (i >= list.length) return Promise.reject(new Error("Không mở được PDF"));
+      var u = list[i++];
+      return loadLib()
+        .then(function (L) { return L.getDocument({ url: u, cMapUrl: CMAP, cMapPacked: true }).promise; })
+        .then(function (pdf) { return { pdf: pdf, url: u }; })
+        .catch(function (e) { console.warn("Cẩm nang: không mở được", u, e); return next(); });
+    }
+    return next();
+  }
+  var shared = null;
+  function resolveDoc() {
+    var wait = (window.CAMNANG_PDF || adminUrl()) ? Promise.resolve() : waitAdmin(1800);
+    return wait.then(function () {
+      var list = candidates(), key = list.join("|");
+      if (!shared || shared.key !== key) shared = { key: key, p: openFirst(list) };
+      return shared.p;
+    });
+  }
+
+  var readers = [], lastTouched = null;
+
+  function Reader() {
+    var root = el("div", "rd");
+    root.innerHTML =
+      '<div class="rd-bar">' +
+        '<button type="button" class="btn line sm" data-a="prev">‹ Trước</button>' +
+        '<button type="button" class="btn main sm" data-a="next">Sau ›</button>' +
+        '<label class="rd-go"><span>Đến:</span><select data-a="go" aria-label="Chọn trang"></select></label>' +
+        '<span class="rd-sp"></span>' +
+        '<span class="rd-zoom">' +
+          '<button type="button" class="rd-ic" data-a="zout" aria-label="Thu nhỏ">−</button>' +
+          '<span class="rd-z" data-r="z">100%</span>' +
+          '<button type="button" class="rd-ic" data-a="zin" aria-label="Phóng to">+</button>' +
+        '</span>' +
+        '<button type="button" class="btn line sm" data-a="full">⤢ Toàn màn hình</button>' +
+        '<a class="btn amber sm" data-r="dl" target="_blank" rel="noopener">⬇ Tải bản PDF</a>' +
+      '</div>' +
+      '<p class="rd-hint" data-r="hint">Bấm Trước/Sau hoặc dùng phím ← → để lật trang; dùng + / − để phóng to.</p>' +
+      '<div class="rd-stage" data-r="stage"><div class="rd-msg">Đang tải cẩm nang…</div></div>' +
+      '<div class="rd-status" data-r="status" aria-live="polite"></div>';
+
+    function q(s) { return root.querySelector(s); }
+    var stage = q('[data-r="stage"]'), status = q('[data-r="status"]'), zlab = q('[data-r="z"]'),
+        sel = q('[data-a="go"]'), dl = q('[data-r="dl"]'), hint = q('[data-r="hint"]'),
+        bPrev = q('[data-a="prev"]'), bNext = q('[data-a="next"]'),
+        bZin = q('[data-a="zin"]'), bZout = q('[data-a="zout"]'), bFull = q('[data-a="full"]');
+
+    var pdf = null, total = 0, ratio = 0.707, cur = 1, zi = 2, spread = true,
+        token = 0, tasks = [], started = false, failed = false, srcUrl = "", lockOverflow = "";
+
+    function startOf(p) {
+      if (!spread) return Math.min(Math.max(p, 1), total);
+      if (p <= 1) return 1;
+      p = Math.min(p, total);
+      return p % 2 === 0 ? p : p - 1;
+    }
+    function items() {
+      var a = [];
+      if (spread) { a.push(1); for (var p = 2; p <= total; p += 2) a.push(p); }
+      else for (var i = 1; i <= total; i++) a.push(i);
+      return a;
+    }
+    function pagesIn(s) {
+      if (!spread || s === 1) return [s];
+      return s + 1 <= total ? [s, s + 1] : [s];
+    }
+    function label(s) {
+      if (s === 1) return "Bìa sách";
+      if (total > 1 && total % 2 === 0 && s === total) return "Bìa sau";
+      var p = pagesIn(s);
+      return p.length === 2 ? "Trang " + z2(p[0]) + "-" + z2(p[1]) : "Trang " + z2(p[0]);
+    }
+    function buildSelect() {
+      sel.textContent = "";
+      items().forEach(function (s) {
+        var o = document.createElement("option");
+        o.value = s; o.textContent = label(s);
+        sel.appendChild(o);
+      });
+    }
+
+    function nativeFull() { return document.fullscreenElement === root || document.webkitFullscreenElement === root; }
+    function isFull() { return nativeFull() || root.classList.contains("rd-full"); }
+    function setPseudo(on) {
+      root.classList.toggle("rd-full", on);
+      if (on) { lockOverflow = document.documentElement.style.overflow; document.documentElement.style.overflow = "hidden"; }
+      else document.documentElement.style.overflow = lockOverflow;
+    }
+    function toggleFull() {
+      if (isFull()) {
+        if (nativeFull()) (document.exitFullscreen || document.webkitExitFullscreen).call(document);
+        if (root.classList.contains("rd-full")) setPseudo(false);
+      } else {
+        var f = root.requestFullscreen || root.webkitRequestFullscreen;
+        if (f) {
+          try {
+            var r = f.call(root);
+            if (r && r.catch) r.catch(function () { setPseudo(true); relayout(); });
+          } catch (e) { setPseudo(true); }
+        } else setPseudo(true);
+      }
+      setTimeout(relayout, 120);
+    }
+
+    function geometry() {
+      var cs = getComputedStyle(stage);
+      var padH = parseFloat(cs.paddingLeft) + parseFloat(cs.paddingRight);
+      var padV = parseFloat(cs.paddingTop) + parseFloat(cs.paddingBottom);
+      var avW = stage.clientWidth - padH, avH;
+      if (isFull()) { avH = stage.clientHeight - padV; stage.style.maxHeight = ""; }
+      else { avH = window.innerHeight * 0.85; stage.style.maxHeight = Math.round(avH + padV + 2) + "px"; }
+      var cols = spread ? 2 : 1;
+      return Math.max(120, Math.min(avW / cols, avH * ratio));
+    }
+
+    function updUI() {
+      var it = items(), idx = it.indexOf(cur);
+      sel.value = String(cur);
+      bPrev.disabled = idx <= 0;
+      bNext.disabled = idx >= it.length - 1;
+      zlab.textContent = Math.round(ZOOMS[zi] * 100) + "%";
+      bZout.disabled = zi <= 0;
+      bZin.disabled = zi >= ZOOMS.length - 1;
+      bFull.textContent = isFull() ? "✕ Thoát toàn màn hình" : "⤢ Toàn màn hình";
+      status.textContent = total ? label(cur) + " / " + total + " trang" : "";
+    }
+
+    function cancelTasks() {
+      tasks.forEach(function (t) { try { t.cancel(); } catch (e) {} });
+      tasks = [];
+    }
+
+    function show(keepScroll) {
+      if (!pdf || failed || !stage.clientWidth) return;
+      var t = ++token;
+      cancelTasks();
+      updUI();
+      var base = geometry() * ZOOMS[zi];
+      var dpr = Math.min(window.devicePixelRatio || 1, 2);
+      var sl = stage.scrollLeft, st = stage.scrollTop;
+      Promise.all(pagesIn(cur).map(function (n) {
+        return pdf.getPage(n).then(function (pg) {
+          if (t !== token) return null;
+          var v1 = pg.getViewport({ scale: 1 });
+          var cssW = base, cssH = base * v1.height / v1.width;
+          var ps = Math.min(cssW * dpr, 3200) / v1.width;
+          var vp = pg.getViewport({ scale: ps });
+          var cv = document.createElement("canvas");
+          cv.width = Math.floor(vp.width); cv.height = Math.floor(vp.height);
+          cv.style.width = cssW + "px"; cv.style.height = cssH + "px";
+          cv.setAttribute("role", "img"); cv.setAttribute("aria-label", "Trang " + n);
+          var task = pg.render({ canvasContext: cv.getContext("2d"), viewport: vp });
+          tasks.push(task);
+          return task.promise.then(function () { return cv; });
+        });
+      })).then(function (cvs) {
+        if (t !== token || cvs.some(function (c) { return !c; })) return;
+        var sp = el("div", "rd-spread");
+        cvs.forEach(function (c) { sp.appendChild(c); });
+        stage.textContent = "";
+        stage.appendChild(sp);
+        if (keepScroll) { stage.scrollLeft = sl; stage.scrollTop = st; }
+        else { stage.scrollLeft = 0; stage.scrollTop = 0; }
+        var it = items(), nx = it[it.indexOf(cur) + 1];
+        if (nx) pagesIn(nx).forEach(function (n) { pdf.getPage(n).catch(function () {}); });
+      }).catch(function (e) {
+        if (e && e.name === "RenderingCancelledException") return;
+        console.error(e);
+        if (t === token) { stage.textContent = ""; stage.appendChild(el("div", "rd-msg", "Không hiển thị được trang này. Hãy thử tải lại trang web.")); }
+      });
+    }
+
+    function relayout() {
+      if (!pdf || failed || !stage.clientWidth) return;
+      var sp = stage.clientWidth >= 720;
+      if (sp !== spread) { spread = sp; cur = startOf(cur); buildSelect(); }
+      show(true);
+    }
+
+    function goPage(p, keep) { cur = startOf(p); show(!!keep); }
+    function step(d) {
+      if (!pdf) return;
+      var it = items(), i = it.indexOf(cur) + d;
+      if (i < 0 || i >= it.length) return;
+      goPage(it[i]);
+    }
+    function zoom(d) {
+      var n = zi + d;
+      if (n < 0 || n >= ZOOMS.length) return;
+      zi = n; show(true);
+    }
+
+    root.addEventListener("click", function (e) {
+      var b = e.target.closest("[data-a]");
+      if (!b || b === sel || b.disabled) return;
+      var a = b.getAttribute("data-a");
+      if (a === "prev") step(-1);
+      else if (a === "next") step(1);
+      else if (a === "zin") zoom(1);
+      else if (a === "zout") zoom(-1);
+      else if (a === "full") toggleFull();
+    });
+    sel.addEventListener("change", function () { goPage(parseInt(sel.value, 10)); sel.blur(); });
+    ["pointerenter", "pointerdown", "focusin"].forEach(function (ev) {
+      root.addEventListener(ev, function () { lastTouched = api; });
+    });
+
+    var tx = 0, ty = 0, multi = false;
+    stage.addEventListener("touchstart", function (e) {
+      multi = e.touches.length > 1;
+      tx = e.touches[0].clientX; ty = e.touches[0].clientY;
+    }, { passive: true });
+    stage.addEventListener("touchend", function (e) {
+      if (multi || ZOOMS[zi] > 1 || !e.changedTouches.length) return;
+      var dx = e.changedTouches[0].clientX - tx, dy = e.changedTouches[0].clientY - ty;
+      if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5) step(dx < 0 ? 1 : -1);
+    }, { passive: true });
+
+    function setDownload(u) {
+      dl.setAttribute("href", u);
+      try { if (new URL(u, location.href).origin === location.origin) dl.setAttribute("download", "Cam-nang-an-toan-mang.pdf"); } catch (e) {}
+    }
+    function fallback() {
+      failed = true; pdf = null; cancelTasks();
+      root.classList.add("rd-failed");
+      [bPrev, bNext, bZin, bZout, sel].forEach(function (b) { b.disabled = true; });
+      hint.textContent = "Đang hiển thị bản lật trang dự phòng.";
+      status.textContent = "";
+      stage.style.maxHeight = "";
+      stage.textContent = "";
+      var w = el("div", "rd-fb");
+      w.appendChild(el("div", "rd-msg", "Chưa mở được file PDF trực tiếp. Bạn vẫn đọc được bản lật trang bên dưới."));
+      var f = document.createElement("iframe");
+      f.src = FLIP; f.title = "Cẩm nang An toàn mạng học đường"; f.loading = "lazy";
+      f.setAttribute("allowfullscreen", "");
+      w.appendChild(f);
+      stage.appendChild(w);
+      setDownload(candidates()[0]);
+    }
+    function start() {
+      if (started) return;
+      started = true; failed = false;
+      resolveDoc().then(function (r) {
+        pdf = r.pdf; srcUrl = r.url; total = pdf.numPages;
+        setDownload(srcUrl);
+        return pdf.getPage(1).then(function (pg) {
+          var v = pg.getViewport({ scale: 1 });
+          ratio = v.width / v.height;
+        });
+      }).then(function () {
+        spread = stage.clientWidth >= 720;
+        cur = 1; buildSelect(); stage.textContent = ""; show(false);
+      }).catch(function (e) { console.error(e); fallback(); });
+    }
+    function reload() {
+      if (!started) return;
+      started = false; failed = false; pdf = null; token++; cancelTasks();
+      root.classList.remove("rd-failed");
+      [bPrev, bNext, bZin, bZout, sel].forEach(function (b) { b.disabled = false; });
+      hint.textContent = "Bấm Trước/Sau hoặc dùng phím ← → để lật trang; dùng + / − để phóng to.";
+      stage.textContent = ""; stage.appendChild(el("div", "rd-msg", "Đang tải cẩm nang…"));
+      start();
+    }
+
+    var lastW = 0, rt = null;
+    if (window.ResizeObserver) {
+      new ResizeObserver(function () {
+        var w = root.clientWidth, h = isFull() ? root.clientHeight : 0;
+        if (!w || (w === lastW && !h)) { lastW = w; return; }
+        lastW = w;
+        clearTimeout(rt); rt = setTimeout(relayout, 150);
+      }).observe(root);
+    }
+    document.addEventListener("fullscreenchange", function () { setTimeout(relayout, 80); updUI(); });
+    document.addEventListener("webkitfullscreenchange", function () { setTimeout(relayout, 80); updUI(); });
+
+    var api = {
+      root: root, start: start, reload: reload,
+      isVisible: function () { return isFull() || root.offsetParent !== null; },
+      isFull: isFull, exitPseudo: function () { if (root.classList.contains("rd-full")) { setPseudo(false); relayout(); } },
+      step: step, zoom: zoom
+    };
+
+    if ("IntersectionObserver" in window) {
+      var io = new IntersectionObserver(function (en) {
+        if (en.some(function (x) { return x.isIntersecting; })) { io.disconnect(); start(); }
+      }, { rootMargin: "300px" });
+      io.observe(root);
+    } else start();
+
+    return api;
+  }
+
+  document.addEventListener("keydown", function (e) {
+    if (e.defaultPrevented || e.ctrlKey || e.metaKey || e.altKey) return;
+    var t = e.target;
+    if (t && (/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName) || t.isContentEditable)) return;
+    var r = readers.filter(function (x) { return x.isFull(); })[0];
+    if (!r && lastTouched && lastTouched.isVisible()) {
+      var b = lastTouched.root.getBoundingClientRect();
+      if (b.bottom > 0 && b.top < window.innerHeight) r = lastTouched;
+    }
+    if (!r) return;
+    var k = e.key;
+    if (k === "ArrowRight") r.step(1);
+    else if (k === "ArrowLeft") r.step(-1);
+    else if (k === "+" || k === "=") r.zoom(1);
+    else if (k === "-" || k === "_") r.zoom(-1);
+    else if (k === "Escape") r.exitPseudo();
+    else return;
+    e.preventDefault();
+  });
+
+  function mount() {
+    var book = document.querySelector("#hoc-lieu-so .book");
+    if (book) {
+      var r1 = Reader();
+      book.parentNode.insertBefore(r1.root, book);
+      book.style.display = "none";
+      readers.push(r1);
+    }
+    var vw = document.querySelector("#v-cam .wrap");
+    if (vw) {
+      var r2 = Reader();
+      var lead = vw.querySelector(".lead");
+      if (lead) lead.parentNode.insertBefore(r2.root, lead.nextSibling); else vw.appendChild(r2.root);
+      var dl = vw.querySelector(".dlb");
+      if (dl && dl.parentNode && dl.parentNode.classList.contains("row")) dl.parentNode.style.display = "none";
+      var chl = vw.querySelector("#chl");
+      if (chl) {
+        var det = el("details", "rd-det");
+        det.appendChild(el("summary", null, "📄 Xem nội dung cẩm nang dạng chữ"));
+        chl.parentNode.insertBefore(det, chl);
+        det.appendChild(chl);
+      }
+      readers.push(r2);
+    }
+
+    var lastAdmin = adminUrl();
+    if (window.MutationObserver) {
+      new MutationObserver(function () {
+        var a = adminUrl();
+        if (a !== lastAdmin) { lastAdmin = a; if (window.CAMNANG_PDF) return; shared = null; readers.forEach(function (r) { r.reload(); }); }
+      }).observe(document.body, { attributes: true, attributeFilter: ["href"], subtree: true });
+    }
+  }
+
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", mount);
+  else mount();
+})();
+</script>
 <script src="chat-brain.js" defer></script>
 <script src="voice-chat.js" defer></script>
 </body>
