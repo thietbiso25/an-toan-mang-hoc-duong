@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>AN TOÀN MẠNG HỌC ĐƯỜNG</title>
 <meta name="description" content="Dự án KHKT Trường THPT Trường Chinh: học liệu số, quy tắc 4C và thử thách 7 ngày giúp học sinh dùng mạng xã hội an toàn, tự tin và văn minh.">
-<meta name="theme-color" content="#8DB9F0">
+<meta name="theme-color" content="#0672E1">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ctext y=%27.9em%27 font-size=%2790%27%3E%F0%9F%9B%A1%EF%B8%8F%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -114,56 +114,91 @@ a.vid{text-decoration:none}
 .page p{margin:6px 0 0}
 </style>
 <style id="theme-pastel">
-/* ===== BẢNG MÀU PASTEL: #8DB9F0 (xanh) · #E9E8F8 (tím nhạt) · #F5B69E (cam đào) ===== */
-:root{
-  --brand:#8DB9F0;--brand-ink:#14284B;--peach:#F5B69E;--peach-ink:#3B1E0F;
-  --bg:#E9E8F8;--surface:#FFFFFF;--soft:#F1F0FB;--ink:#1B2540;--mute:#4A5273;--line:#D3D2EA;
-  --blue:#2F5E9E;--navy:#22407A;--cyan:#F5B69E;--amber:#F5B69E;--on-amber:#3B1E0F;
+/* ===== BẢNG MÀU MỚI =====
+   Màu nền chính  #0672E1 (xanh)
+   Màu phối       #FEFEFE (trắng)
+   Màu nhấn       #FB9586 (cam hồng)  */
+:root,:root:not([data-theme="light"]),:root[data-theme="dark"]{
+  color-scheme:light;
+  --brand:#0672E1;--brand-ink:#FEFEFE;
+  --peach:#FB9586;--peach-ink:#2B0E09;
+  --bg:#EAF3FD;--surface:#FEFEFE;--soft:#EAF3FD;
+  --ink:#0B1F3A;--mute:#40536F;--line:#CFE0F5;
+  --blue:#0563C9;--navy:#0B3C7A;
+  --cyan:#FB9586;--amber:#FB9586;--on-amber:#2B0E09;
+  --on:#FEFEFE;--on-h:#FEFEFE;
 }
-@media (prefers-color-scheme:dark){
-  :root:not([data-theme="light"]){--bg:#1B1D33;--surface:#25283F;--soft:#2E3250;--ink:#EEF0FA;--mute:#B3B8D2;--line:#383C5E;--blue:#8DB9F0;--navy:#BBD5F7}
-}
-:root[data-theme="dark"]{--bg:#1B1D33;--surface:#25283F;--soft:#2E3250;--ink:#EEF0FA;--mute:#B3B8D2;--line:#383C5E;--blue:#8DB9F0;--navy:#BBD5F7}
+body{background:#0672E1}
 
-.brand i{background:linear-gradient(135deg,var(--brand),var(--peach));color:var(--brand-ink)}
-header{box-shadow:0 2px 10px rgba(80,90,150,.10)}
+/* Vòng focus rõ ràng cho cả nền xanh lẫn nền trắng */
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:2px solid #0B1F3A;outline-offset:2px;box-shadow:0 0 0 5px #FB9586}
 
-.hero{background:linear-gradient(135deg,#8DB9F0 0%,#B9CCF3 55%,#F5B69E 100%);color:var(--brand-ink)}
-.hero h1{color:var(--brand-ink)}
-.hero p.sub{color:#1F3358}
-.slider{background:rgba(255,255,255,.45);border-color:rgba(255,255,255,.7)}
-.slide span{color:#1F3358}
-.arrow{background:rgba(255,255,255,.95);color:var(--brand-ink)}
-.btn.blue{background:#fff;color:var(--brand-ink)}
+/* ---------- Thanh đầu trang ---------- */
+header{background:#FEFEFE;box-shadow:0 2px 12px rgba(2,40,90,.18)}
+.brand{color:var(--blue)}
+.brand i{background:linear-gradient(135deg,#0672E1,#FB9586);color:#FEFEFE}
 
-.btn.main{background:var(--brand);color:var(--brand-ink)}
-.btn.main:hover{background:#7BAAE6}
+/* ---------- Hero ---------- */
+.hero{background:linear-gradient(135deg,#0672E1 0%,#0563C9 100%);color:#FEFEFE}
+.hero h1,.hero p.sub,.slide span{color:#FEFEFE}
+.slider{background:rgba(254,254,254,.14);border-color:rgba(254,254,254,.4)}
+.arrow{background:#FEFEFE;color:#0563C9}
+.btn.blue{background:#FEFEFE;color:#0563C9}
+.btn.blue:hover{background:#EAF3FD}
+
+/* ---------- Chữ nằm trực tiếp trên nền trang ---------- */
+main .wrap > h2,main .wrap > .hh h2,main .wrap > .hh .sub-h,main .back{color:var(--on-h)}
+main .wrap > .lead,main .wrap > p.tag,main #chp{color:var(--on)}
+/* Hai khối nền trắng (Quy tắc 4C, Thử thách 7 ngày): xen kẽ với nền xanh */
+main section[style]{background:#FEFEFE !important;--surface:#F2F7FE;--on:#0B1F3A;--on-h:#0563C9}
+main section[style] .card{box-shadow:0 4px 14px rgba(2,40,90,.10)}
+
+/* ---------- Nút ---------- */
+.btn.main{background:var(--brand);color:#FEFEFE}
+.btn.main:hover{background:#0563C9}
 .btn.amber{background:var(--peach);color:var(--peach-ink)}
-.btn.amber:hover{background:#F0A68A}
+.btn.amber:hover{background:#F9806E}
 .btn.line{color:var(--blue);border-color:var(--blue)}
-.tabb.on{background:var(--brand);border-color:var(--brand);color:var(--brand-ink)}
-.day .dn{background:var(--brand);color:var(--brand-ink)}
+.btn.line:hover{background:var(--soft)}
+/* nút nằm trực tiếp trên nền xanh thì đổi sang trắng */
+main section:not([style]) .wrap > .row > .btn.main,
+main section:not([style]) .wrap > .hh > .btn.main{background:#FEFEFE;color:#0563C9}
+main section:not([style]) .wrap > .row > .btn.main:hover,
+main section:not([style]) .wrap > .hh > .btn.main:hover{background:#EAF3FD}
+main section:not([style]) .wrap > .hh .btn.line,
+main section:not([style]) .wrap > .row > .btn.line{color:#FEFEFE;border-color:#FEFEFE}
+main section:not([style]) .wrap > .hh .btn.line:hover,
+main section:not([style]) .wrap > .row > .btn.line:hover{background:rgba(254,254,254,.16)}
+.tabb.on{background:var(--brand);border-color:var(--brand);color:#FEFEFE}
 
-.card{box-shadow:0 4px 14px rgba(80,90,150,.08)}
-.c4 .card .ic .en{color:var(--navy)}
-.c4 .card:hover{background:var(--brand);border-color:var(--brand)}
-.c4 .card:hover h3,.c4 .card:hover p,.c4 .card:hover .ic .en{color:var(--brand-ink)}
-.fc .b{background:var(--brand);color:var(--brand-ink)}
-.fc .b .hint{color:#1F3358}
-.vid{background:linear-gradient(135deg,#8DB9F0,#F5B69E);color:var(--brand-ink)}
+/* ---------- Thẻ ---------- */
+.card{border-color:var(--line);box-shadow:0 6px 18px rgba(2,40,90,.22)}
+.c4 .card .ic .en{color:var(--blue)}
+.c4 .card:hover{background:var(--peach);border-color:var(--peach)}
+.c4 .card:hover h3,.c4 .card:hover p,.c4 .card:hover .ic .en{color:var(--peach-ink)}
+.vid{background:linear-gradient(135deg,#0672E1,#FB9586);color:#FEFEFE}
+.fc .b{background:var(--brand);color:#FEFEFE}
+.fc .b .hint{color:#FEFEFE}
+.day .dn{background:var(--peach);color:var(--peach-ink)}
+.bar i{background:linear-gradient(90deg,#0672E1,#FB9586)}
+.sos{background:linear-gradient(135deg,#FB9586,#F97B6B);color:var(--peach-ink)}
 
-.ph{background:var(--brand);color:var(--brand-ink)}
-.ph button{color:var(--brand-ink)}
-.m.me{background:var(--brand);color:var(--brand-ink)}
-#cf button{background:var(--brand);color:var(--brand-ink)}
-.bot{box-shadow:0 8px 22px rgba(141,185,240,.55)}
-.fab{color:var(--navy)}
+/* ---------- Chatbot ---------- */
+.ph{background:var(--brand);color:#FEFEFE}
+.ph button{color:#FEFEFE}
+.m.me{background:var(--brand);color:#FEFEFE}
+#cf button{background:var(--brand);color:#FEFEFE}
+.bot{box-shadow:0 8px 22px rgba(2,40,90,.35)}
+.fab{color:var(--blue)}
+.fab > span:last-child{background:#FEFEFE;color:#0563C9;padding:2px 10px;border-radius:999px;box-shadow:0 2px 8px rgba(2,40,90,.25)}
 
-footer{background:#263A63;color:#E9E8F8}
-footer a{color:var(--peach)}
+/* ---------- Chân trang ---------- */
+footer{background:#03438C;color:#FEFEFE}
+footer a{color:#FEFEFE;text-decoration:underline}
+footer a:hover{color:var(--peach)}
 
 /* ===== TRÌNH ĐỌC CẨM NANG ===== */
-.rd{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:14px;box-shadow:0 4px 14px rgba(80,90,150,.08);margin-bottom:8px}
+.rd{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:14px;box-shadow:0 6px 18px rgba(2,40,90,.22);margin-bottom:8px}
 .rd-bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
 .rd-bar .btn{padding:8px 16px;font-size:14px}
 .rd-bar .btn:disabled{opacity:.45;cursor:not-allowed}
@@ -177,9 +212,9 @@ footer a{color:var(--peach)}
 .rd-z{min-width:48px;text-align:center;font-size:14px;font-weight:600;color:var(--mute)}
 .rd-hint{margin:10px 2px 8px;font-size:13px;color:var(--mute)}
 .rd-stage{position:relative;overflow:auto;background:var(--soft);border-radius:12px;padding:16px;min-height:220px;-webkit-overflow-scrolling:touch;touch-action:pan-x pan-y}
-.rd-spread{display:flex;width:max-content;margin:0 auto;box-shadow:0 10px 30px rgba(40,50,110,.22);border-radius:4px;background:#fff;animation:rdfade .25s ease}
+.rd-spread{display:flex;width:max-content;margin:0 auto;box-shadow:0 10px 30px rgba(2,40,90,.28);border-radius:4px;background:#fff;animation:rdfade .25s ease}
 .rd-spread canvas{display:block;background:#fff}
-.rd-spread canvas + canvas{border-left:1px solid #E3E2F2}
+.rd-spread canvas + canvas{border-left:1px solid #D9E6F7}
 @keyframes rdfade{from{opacity:.25}to{opacity:1}}
 @media (prefers-reduced-motion:reduce){.rd-spread{animation:none}}
 .rd-status{margin-top:8px;text-align:center;font-size:13px;color:var(--mute)}
@@ -187,7 +222,7 @@ footer a{color:var(--peach)}
 .rd-fb{display:grid;gap:10px}
 .rd-fb iframe{width:100%;height:min(75vh,720px);border:0;border-radius:12px;background:#fff}
 .rd-det{margin-top:14px}
-.rd-det summary{cursor:pointer;font-weight:700;color:var(--navy);padding:8px 0}
+.rd-det summary{cursor:pointer;font-weight:700;color:var(--on-h);padding:8px 0}
 .rd:fullscreen,.rd.rd-full{position:fixed;inset:0;z-index:200;margin:0;border-radius:0;border:0;display:flex;flex-direction:column;background:var(--bg);padding:12px;padding-top:calc(12px + env(safe-area-inset-top,0px));padding-bottom:calc(12px + env(safe-area-inset-bottom,0px))}
 .rd:fullscreen .rd-stage,.rd.rd-full .rd-stage{flex:1 1 auto;min-height:0}
 @media (max-width:560px){
@@ -606,7 +641,7 @@ if(SB){$("#lu").placeholder="Email quản trị";$("#lu").type="email";if(TOKEN)
 .c4 .ic{display:flex;align-items:center;gap:10px}
 .c4 .ic .en{font-size:15px;font-weight:700;letter-spacing:.12em;color:#1E3A8A}
 .c4 .card .ic .en{color:var(--navy)}
-.c4 .card:hover .ic .en{color:var(--brand-ink)}
+.c4 .card:hover .ic .en{color:var(--peach-ink)}
 </style>
 <script>
 (function(){
@@ -657,17 +692,17 @@ function loadLb(){if(!lbb)return;
 function badgePng(){
   var D=[].slice.call(document.querySelectorAll("#chd .day")),n=D.length,k=D.filter(function(d){return d.classList.contains("ok")}).length,full=n>0&&k===n,c=document.createElement("canvas");
   c.width=800;c.height=520;var x=c.getContext("2d"),g=x.createLinearGradient(0,0,800,520);
-  g.addColorStop(0,"#1E3A8A");g.addColorStop(.6,"#2563EB");g.addColorStop(1,"#06B6D4");x.fillStyle=g;x.fillRect(0,0,800,520);
+  g.addColorStop(0,"#0672E1");g.addColorStop(.6,"#0563C9");g.addColorStop(1,"#03438C");x.fillStyle=g;x.fillRect(0,0,800,520);
   x.strokeStyle="rgba(255,255,255,.35)";x.lineWidth=3;x.strokeRect(18,18,764,484);
   x.beginPath();x.moveTo(400,40);x.lineTo(470,66);x.lineTo(470,120);x.quadraticCurveTo(470,168,400,196);x.quadraticCurveTo(330,168,330,120);x.lineTo(330,66);x.closePath();
-  x.fillStyle=full?"#F59E0B":"rgba(255,255,255,.92)";x.fill();x.textAlign="center";
-  if(full){x.lineWidth=10;x.strokeStyle="#1F1300";x.lineCap="round";x.lineJoin="round";x.beginPath();x.moveTo(370,112);x.lineTo(393,136);x.lineTo(434,90);x.stroke()}
-  else{x.fillStyle="#1E3A8A";x.font="700 40px sans-serif";x.fillText(k+"/"+n,400,134)}
+  x.fillStyle=full?"#FB9586":"#FEFEFE";x.fill();x.textAlign="center";
+  if(full){x.lineWidth=10;x.strokeStyle="#2B0E09";x.lineCap="round";x.lineJoin="round";x.beginPath();x.moveTo(370,112);x.lineTo(393,136);x.lineTo(434,90);x.stroke()}
+  else{x.fillStyle="#0563C9";x.font="700 40px sans-serif";x.fillText(k+"/"+n,400,134)}
   x.fillStyle="#fff";x.font="700 44px sans-serif";x.fillText(full?"SỨ GIẢ AN TOÀN MẠNG":"GIẤY CHỨNG NHẬN THAM GIA",400,262);
   x.font="26px sans-serif";x.fillText(full?"Đã hoàn thành đủ "+n+"/"+n+" ngày thử thách":"Đã hoàn thành "+k+"/"+n+" ngày thử thách",400,306);
   var gap=Math.min(44,640/Math.max(n,1)),x0=400-(n-1)*gap/2;
-  D.forEach(function(d,i){var o=d.classList.contains("ok");x.beginPath();x.arc(x0+i*gap,350,14,0,7);x.fillStyle=o?"#F59E0B":"rgba(255,255,255,.25)";x.fill();
-    x.fillStyle=o?"#1F1300":"#fff";x.font="700 15px sans-serif";x.fillText(String(i+1),x0+i*gap,355)});
+  D.forEach(function(d,i){var o=d.classList.contains("ok");x.beginPath();x.arc(x0+i*gap,350,14,0,7);x.fillStyle=o?"#FB9586":"rgba(255,255,255,.25)";x.fill();
+    x.fillStyle=o?"#2B0E09":"#fff";x.font="700 15px sans-serif";x.fillText(String(i+1),x0+i*gap,355)});
   x.fillStyle="#fff";x.font="26px sans-serif";x.fillText("Lớp "+cls()+" · "+new Date().toLocaleDateString("vi-VN"),400,408);
   if(!full){x.font="italic 20px sans-serif";x.fillStyle="#EAF1FF";x.fillText("Còn "+(n-k)+" ngày nữa để nhận huy hiệu Sứ giả an toàn mạng",400,446)}
   x.fillStyle="#fff";x.font="20px sans-serif";x.fillText("AN TOÀN MẠNG HỌC ĐƯỜNG · THPT Trường Chinh",400,484);
