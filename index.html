@@ -212,11 +212,23 @@ footer a:hover{color:var(--peach)}
 .rd-z{min-width:48px;text-align:center;font-size:14px;font-weight:600;color:var(--mute)}
 .rd-hint{margin:10px 2px 8px;font-size:13px;color:var(--mute)}
 .rd-stage{position:relative;overflow:auto;background:var(--soft);border-radius:12px;padding:16px;min-height:220px;-webkit-overflow-scrolling:touch;touch-action:pan-x pan-y}
-.rd-spread{display:flex;width:max-content;margin:0 auto;box-shadow:0 10px 30px rgba(2,40,90,.28);border-radius:4px;background:#fff;animation:rdfade .25s ease}
+.rd-spread{display:flex;width:max-content;margin:0 auto;box-shadow:0 10px 30px rgba(2,40,90,.28);border-radius:4px;background:#fff}
 .rd-spread canvas{display:block;background:#fff}
 .rd-spread canvas + canvas{border-left:1px solid #D9E6F7}
-@keyframes rdfade{from{opacity:.25}to{opacity:1}}
-@media (prefers-reduced-motion:reduce){.rd-spread{animation:none}}
+/* hiệu ứng lật trang */
+.rd-stage.flipping{overflow:hidden}
+.rd-flip{position:relative;margin:0 auto;perspective:2600px}
+.rd-pg,.rd-cast,.rd-leaf{position:absolute;top:0}
+.rd-pg{overflow:hidden;background:#fff;box-shadow:0 10px 30px rgba(2,40,90,.28)}
+.rd-pg canvas,.rd-face canvas{display:block}
+.rd-cast{pointer-events:none;opacity:0}
+.rd-cast.r{background:linear-gradient(to right,rgba(2,20,50,.4),rgba(2,20,50,0) 55%)}
+.rd-cast.l{background:linear-gradient(to left,rgba(2,20,50,.4),rgba(2,20,50,0) 55%)}
+.rd-leaf{transform-origin:0 50%;transform-style:preserve-3d;will-change:transform}
+.rd-face{position:absolute;inset:0;overflow:hidden;background:#fff;backface-visibility:hidden;-webkit-backface-visibility:hidden;box-shadow:0 0 22px rgba(2,40,90,.3)}
+.rd-back{transform:rotateY(180deg)}
+.rd-blank{width:100%;height:100%;background:linear-gradient(90deg,#FEFEFE,#EEF4FC)}
+.rd-dim{position:absolute;inset:0;background:#0B1F3A;opacity:0;pointer-events:none}
 .rd-status{margin-top:8px;text-align:center;font-size:13px;color:var(--mute)}
 .rd-msg{padding:26px 12px;text-align:center;color:var(--mute)}
 .rd-fb{display:grid;gap:10px}
@@ -915,7 +927,7 @@ if(ls)new MutationObserver(function(){if(ls.textContent.indexOf("Google Forms")>
         bZin = q('[data-a="zin"]'), bZout = q('[data-a="zout"]'), bFull = q('[data-a="full"]');
 
     var pdf = null, total = 0, ratio = 0.707, cur = 1, zi = 2, spread = true,
-        token = 0, tasks = [], started = false, failed = false, srcUrl = "", lockOverflow = "";
+        token = 0, cache = new Map(), anims = [], MAXC = 8, started = false, failed = false, srcUrl = "", lockOverflow = "";
 
     function startOf(p) {
       if (!spread) return Math.min(Math.max(p, 1), total);
@@ -994,48 +1006,150 @@ if(ls)new MutationObserver(function(){if(ls.textContent.indexOf("Google Forms")>
       status.textContent = total ? label(cur) + " / " + total + " trang" : "";
     }
 
-    function cancelTasks() {
-      tasks.forEach(function (t) { try { t.cancel(); } catch (e) {} });
-      tasks = [];
+    var REDUCED = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+    var FLIP_MS = 750;
+
+    /* một "khung nhìn" gồm trang trái (L) và trang phải (R); bìa chỉ có R, bìa sau chỉ có L */
+    function viewOf(s) {
+      if (!spread) return { L: null, R: s };
+      if (s === 1) return { L: null, R: 1 };
+      if (s + 1 <= total) return { L: s, R: s + 1 };
+      return { L: s, R: null };
     }
 
-    function show(keepScroll) {
+    /* vẽ trang PDF ra canvas và nhớ lại (bộ nhớ đệm) để lật trang tức thì */
+    function renderPage(n, w, dpr) {
+      var key = n + "|" + Math.round(w) + "|" + dpr;
+      var hit = cache.get(key);
+      if (hit) { cache.delete(key); cache.set(key, hit); return hit; }
+      var p = pdf.getPage(n).then(function (pg) {
+        var v1 = pg.getViewport({ scale: 1 });
+        var ps = Math.min(w * dpr, 2400) / v1.width;
+        var vp = pg.getViewport({ scale: ps });
+        var cv = document.createElement("canvas");
+        cv.width = Math.floor(vp.width); cv.height = Math.floor(vp.height);
+        cv._w = w; cv._h = w * v1.height / v1.width;
+        return pg.render({ canvasContext: cv.getContext("2d"), viewport: vp }).promise.then(function () { return cv; });
+      });
+      p.catch(function () { cache.delete(key); });
+      cache.set(key, p);
+      while (cache.size > MAXC) cache.delete(cache.keys().next().value);
+      return p;
+    }
+    function pageCanvas(n, w, dpr) {
+      return renderPage(n, w, dpr).then(function (src) {
+        var c = document.createElement("canvas");
+        c.width = src.width; c.height = src.height;
+        c.getContext("2d").drawImage(src, 0, 0);
+        c.style.width = src._w + "px"; c.style.height = src._h + "px";
+        c.setAttribute("role", "img"); c.setAttribute("aria-label", "Trang " + n);
+        c._h = src._h;
+        return c;
+      });
+    }
+    function prefetch(w, dpr) {
+      var it = items(), i = it.indexOf(cur);
+      [it[i + 1], it[i - 1]].forEach(function (s) {
+        if (s) pagesIn(s).forEach(function (n) { renderPage(n, w, dpr).catch(function () {}); });
+      });
+    }
+
+    function endAnim() {
+      var a = anims; anims = [];
+      a.forEach(function (x) { try { x.finish(); } catch (e) {} });
+      stage.classList.remove("flipping");
+    }
+    function cancelTasks() { endAnim(); }
+
+    /* hiệu ứng lật trang 3D: tờ giấy xoay quanh gáy sách */
+    function flip(t, from, w, dpr) {
+      var fwd = cur > from;                       /* lật tới (Sau) hay lật lui (Trước) */
+      var Xv = viewOf(fwd ? from : cur), Yv = viewOf(fwd ? cur : from);
+      return Promise.all([Xv.L, Xv.R, Yv.L, Yv.R].map(function (n) {
+        return n ? pageCanvas(n, w, dpr) : null;
+      })).then(function (c) {
+        if (t !== token) return true;
+        var xl = c[0], xr = c[1], yl = c[2], yr = c[3];
+        var h = Math.max.apply(null, c.filter(Boolean).map(function (x) { return x._h; }));
+        var cols = spread ? 2 : 1;
+        var wrap = el("div", "rd-flip");
+        wrap.style.width = (cols * w) + "px"; wrap.style.height = h + "px";
+
+        function box(cls, left, kid) {
+          var d = el("div", cls);
+          d.style.cssText = "left:" + left + "px;width:" + w + "px;height:" + h + "px";
+          if (kid) d.appendChild(kid);
+          wrap.appendChild(d);
+          return d;
+        }
+        if (spread && xl) box("rd-pg", 0, xl);                 /* trang trái nằm dưới */
+        if (yr) box("rd-pg", spread ? w : 0, yr);              /* trang phải nằm dưới */
+        var castR = box("rd-cast r", spread ? w : 0, null);
+        var castL = spread ? box("rd-cast l", 0, null) : null;
+
+        var leaf = box("rd-leaf", spread ? w : 0, null);       /* tờ giấy đang lật */
+        var fr = el("div", "rd-face rd-front"), bk = el("div", "rd-face rd-back");
+        fr.appendChild(xr || el("div", "rd-blank"));
+        bk.appendChild(yl || el("div", "rd-blank"));
+        var fd = el("i", "rd-dim"), bd = el("i", "rd-dim");
+        fr.appendChild(fd); bk.appendChild(bd);
+        leaf.appendChild(fr); leaf.appendChild(bk);
+
+        /* bìa trước/sau đứng một mình ở giữa: dịch nhẹ khi lật để không bị giật */
+        function shift(v) { return !spread ? 0 : (v.L == null ? -w / 2 : (v.R == null ? w / 2 : 0)); }
+        var sx = shift(Xv), sy = shift(Yv);
+        wrap.style.transform = "translateX(" + (fwd ? sx : sy) + "px)";
+
+        stage.textContent = "";
+        stage.appendChild(wrap);
+        stage.scrollLeft = 0; stage.scrollTop = 0;
+        stage.classList.add("flipping");
+
+        var opt = { duration: FLIP_MS, easing: "cubic-bezier(.45,.05,.25,1)", fill: "forwards", direction: fwd ? "normal" : "reverse" };
+        var A = [
+          leaf.animate([{ transform: "rotateY(0deg)" }, { transform: "rotateY(-180deg)" }], opt),
+          wrap.animate([{ transform: "translateX(" + sx + "px)" }, { transform: "translateX(" + sy + "px)" }], opt),
+          fd.animate([{ opacity: 0 }, { opacity: 0.45 }], opt),
+          bd.animate([{ opacity: 0.45 }, { opacity: 0 }], opt),
+          castR.animate([{ opacity: 0, offset: 0 }, { opacity: 0.9, offset: 0.35 }, { opacity: 0, offset: 0.6 }], opt)
+        ];
+        if (castL) A.push(castL.animate([{ opacity: 0, offset: 0 }, { opacity: 0, offset: 0.5 }, { opacity: 0.9, offset: 0.75 }, { opacity: 0, offset: 1 }], opt));
+        anims = A;
+        return new Promise(function (res) {
+          var done = false;
+          function fin() { if (!done) { done = true; res(false); } }
+          A[0].onfinish = fin;
+          setTimeout(fin, FLIP_MS + 300);
+        });
+      });
+    }
+
+    function show(keepScroll, from) {
       if (!pdf || failed || !stage.clientWidth) return;
       var t = ++token;
-      cancelTasks();
+      endAnim();
       updUI();
-      var base = geometry() * ZOOMS[zi];
+      var w = geometry() * ZOOMS[zi];
       var dpr = Math.min(window.devicePixelRatio || 1, 2);
       var sl = stage.scrollLeft, st = stage.scrollTop;
-      Promise.all(pagesIn(cur).map(function (n) {
-        return pdf.getPage(n).then(function (pg) {
-          if (t !== token) return null;
-          var v1 = pg.getViewport({ scale: 1 });
-          var cssW = base, cssH = base * v1.height / v1.width;
-          var ps = Math.min(cssW * dpr, 3200) / v1.width;
-          var vp = pg.getViewport({ scale: ps });
-          var cv = document.createElement("canvas");
-          cv.width = Math.floor(vp.width); cv.height = Math.floor(vp.height);
-          cv.style.width = cssW + "px"; cv.style.height = cssH + "px";
-          cv.setAttribute("role", "img"); cv.setAttribute("aria-label", "Trang " + n);
-          var task = pg.render({ canvasContext: cv.getContext("2d"), viewport: vp });
-          tasks.push(task);
-          return task.promise.then(function () { return cv; });
+      var canFlip = from != null && from !== cur && !REDUCED && zi <= 2 &&
+        typeof Element.prototype.animate === "function" && !!stage.querySelector("canvas");
+      (canFlip ? flip(t, from, w, dpr) : Promise.resolve(false)).then(function (aborted) {
+        if (aborted || t !== token) return;
+        return Promise.all(pagesIn(cur).map(function (n) { return pageCanvas(n, w, dpr); })).then(function (cvs) {
+          if (t !== token) return;
+          var sp = el("div", "rd-spread");
+          cvs.forEach(function (c) { sp.appendChild(c); });
+          stage.classList.remove("flipping");
+          stage.textContent = "";
+          stage.appendChild(sp);
+          if (keepScroll) { stage.scrollLeft = sl; stage.scrollTop = st; }
+          else { stage.scrollLeft = 0; stage.scrollTop = 0; }
+          prefetch(w, dpr);
         });
-      })).then(function (cvs) {
-        if (t !== token || cvs.some(function (c) { return !c; })) return;
-        var sp = el("div", "rd-spread");
-        cvs.forEach(function (c) { sp.appendChild(c); });
-        stage.textContent = "";
-        stage.appendChild(sp);
-        if (keepScroll) { stage.scrollLeft = sl; stage.scrollTop = st; }
-        else { stage.scrollLeft = 0; stage.scrollTop = 0; }
-        var it = items(), nx = it[it.indexOf(cur) + 1];
-        if (nx) pagesIn(nx).forEach(function (n) { pdf.getPage(n).catch(function () {}); });
       }).catch(function (e) {
-        if (e && e.name === "RenderingCancelledException") return;
         console.error(e);
-        if (t === token) { stage.textContent = ""; stage.appendChild(el("div", "rd-msg", "Không hiển thị được trang này. Hãy thử tải lại trang web.")); }
+        if (t === token) { stage.classList.remove("flipping"); stage.textContent = ""; stage.appendChild(el("div", "rd-msg", "Không hiển thị được trang này. Hãy thử tải lại trang web.")); }
       });
     }
 
@@ -1046,7 +1160,7 @@ if(ls)new MutationObserver(function(){if(ls.textContent.indexOf("Google Forms")>
       show(true);
     }
 
-    function goPage(p, keep) { cur = startOf(p); show(!!keep); }
+    function goPage(p, keep) { var from = cur; cur = startOf(p); show(!!keep, from); }
     function step(d) {
       if (!pdf) return;
       var it = items(), i = it.indexOf(cur) + d;
@@ -1110,7 +1224,7 @@ if(ls)new MutationObserver(function(){if(ls.textContent.indexOf("Google Forms")>
       if (started) return;
       started = true; failed = false;
       resolveDoc().then(function (r) {
-        pdf = r.pdf; srcUrl = r.url; total = pdf.numPages;
+        pdf = r.pdf; srcUrl = r.url; total = pdf.numPages; cache.clear();
         setDownload(srcUrl);
         return pdf.getPage(1).then(function (pg) {
           var v = pg.getViewport({ scale: 1 });
