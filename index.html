@@ -248,6 +248,8 @@ footer a:hover{color:var(--peach)}
 .rdt-nav .btn:disabled{opacity:.45;cursor:not-allowed}
 .rdt-count{font-weight:600;color:var(--mute);font-size:14px}
 @media (max-width:560px){.rdt{padding:16px}.rdt-nav{justify-content:center}.rdt-count{order:-1;flex-basis:100%;text-align:center}}
+/* mô tả dưới tiêu đề đầu trang: trải một hàng ngang (màn hình nhỏ thì tự xuống dòng) */
+.hero p.sub{max-width:none;font-size:clamp(14px,1.5vw,18px);line-height:1.7;text-align:justify;text-align-last:center}
 /* dàn trang đều hai lề: mô tả trải hết chiều ngang, các khung dưới chia đều và chữ to hơn */
 main .wrap > .lead{max-width:none;font-size:clamp(16px,1.3vw,19px);line-height:1.7}
 main .wrap > p.tag{font-size:14px;line-height:1.6}
