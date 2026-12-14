@@ -248,6 +248,25 @@ footer a:hover{color:var(--peach)}
 .rdt-nav .btn:disabled{opacity:.45;cursor:not-allowed}
 .rdt-count{font-weight:600;color:var(--mute);font-size:14px}
 @media (max-width:560px){.rdt{padding:16px}.rdt-nav{justify-content:center}.rdt-count{order:-1;flex-basis:100%;text-align:center}}
+/* dàn trang đều hai lề: mô tả trải hết chiều ngang, các khung dưới chia đều và chữ to hơn */
+main .wrap > .lead{max-width:none;font-size:clamp(16px,1.3vw,19px);line-height:1.7}
+main .wrap > p.tag{font-size:14px;line-height:1.6}
+#thu-thach-7-ngay .lead{text-align:justify;text-justify:inter-word}
+#thu-thach-7-ngay #xtra{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:16px}
+#thu-thach-7-ngay #xtra .card{padding:22px 26px}
+#thu-thach-7-ngay #xtra h3{font-size:clamp(18px,1.6vw,22px)}
+#thu-thach-7-ngay #xtra .tag{font-size:15px;line-height:1.6}
+#thu-thach-7-ngay #xtra input{font-size:17px;padding:12px 14px}
+#thu-thach-7-ngay #xtra .btn{font-size:15px}
+#thu-thach-7-ngay #xtra .bdg{gap:18px}
+#thu-thach-7-ngay #xtra .bdg .ic{font-size:64px}
+#thu-thach-7-ngay #xtra .bdg b{font-size:clamp(18px,1.6vw,22px)}
+#thu-thach-7-ngay #xtra .lbt{font-size:16px}
+#thu-thach-7-ngay #xtra .lbt th,#thu-thach-7-ngay #xtra .lbt td{padding:10px 12px}
+@media (max-width:700px){
+  #thu-thach-7-ngay #xtra{grid-template-columns:1fr}
+  #thu-thach-7-ngay #xtra .card{padding:18px}
+}
 /* thử thách 7 ngày: 1 ngày / 1 khung ngang */
 .dayv{padding:22px 26px;box-shadow:0 4px 14px rgba(2,40,90,.10);margin-top:12px}
 .dayv.done{border-color:#16a34a;box-shadow:0 0 0 2px rgba(22,163,74,.18),0 4px 14px rgba(2,40,90,.10)}
