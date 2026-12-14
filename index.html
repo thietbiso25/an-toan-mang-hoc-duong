@@ -248,6 +248,20 @@ footer a:hover{color:var(--peach)}
 .rdt-nav .btn:disabled{opacity:.45;cursor:not-allowed}
 .rdt-count{font-weight:600;color:var(--mute);font-size:14px}
 @media (max-width:560px){.rdt{padding:16px}.rdt-nav{justify-content:center}.rdt-count{order:-1;flex-basis:100%;text-align:center}}
+/* thử thách 7 ngày: 1 ngày / 1 khung ngang */
+.dayv{padding:22px 26px;box-shadow:0 4px 14px rgba(2,40,90,.10);margin-top:12px}
+.dayv.done{border-color:#16a34a;box-shadow:0 0 0 2px rgba(22,163,74,.18),0 4px 14px rgba(2,40,90,.10)}
+#chd.days-one{display:block;margin-top:0 !important}
+#chd.days-one > .day{display:none;border:0;box-shadow:none;background:transparent;padding:0;border-radius:0}
+#chd.days-one > .day.cur{display:block}
+#chd.days-one > .day.ok{border:0;box-shadow:none}
+#chd.days-one > .tag{display:block;margin:0}
+#chd.days-one .day h3{font-size:clamp(20px,3vw,28px);margin:6px 0 12px;line-height:1.3}
+#chd.days-one .day p{font-size:16px;line-height:1.7;color:var(--ink);margin:6px 0}
+#chd.days-one .day p.lbl{font-weight:700;color:var(--navy);margin-top:16px}
+#chd.days-one .day .upl{margin-top:16px}
+#chd.days-one .day .chk{margin-top:16px}
+@media (max-width:560px){.dayv{padding:16px}}
 .rd-det summary{cursor:pointer;font-weight:700;color:var(--on-h);padding:8px 0}
 .rd:fullscreen,.rd.rd-full{position:fixed;inset:0;z-index:200;margin:0;border-radius:0;border:0;display:flex;flex-direction:column;background:var(--bg);padding:12px;padding-top:calc(12px + env(safe-area-inset-top,0px));padding-bottom:calc(12px + env(safe-area-inset-bottom,0px))}
 .rd:fullscreen .rd-stage,.rd.rd-full .rd-stage{flex:1 1 auto;min-height:0}
@@ -1398,7 +1412,56 @@ if(ls)new MutationObserver(function(){if(ls.textContent.indexOf("Google Forms")>
     return box;
   }
 
+  /* Thử thách 7 ngày: mỗi lần hiện 1 ngày trong 1 khung ngang, có nút Ngày sau / Ngày trước.
+     Các thẻ ngày vẫn do mã cũ tạo (nên tích hoàn thành, tải minh chứng, huy hiệu, bảng xếp hạng chạy như trước);
+     ở đây chỉ chọn thẻ nào đang hiện. */
+  function dayViewer() {
+    var chd = document.getElementById("chd");
+    if (!chd || chd.getAttribute("data-one")) return;
+    chd.setAttribute("data-one", "1");
+    var wrap = el("div", "rdt dayv"), nav = el("div", "rdt-nav"),
+        bPrev = el("button", "btn line sm", "‹ Ngày trước"),
+        bNext = el("button", "btn main sm", "Ngày sau ›"),
+        count = el("span", "rdt-count");
+    bPrev.type = bNext.type = "button";
+    chd.parentNode.insertBefore(wrap, chd);
+    wrap.appendChild(chd);
+    chd.classList.add("days-one");
+    nav.appendChild(bPrev); nav.appendChild(count); nav.appendChild(bNext);
+    wrap.appendChild(nav);
+    var idx = 0;
+
+    function days() { return [].filter.call(chd.children, function (c) { return c.classList.contains("day"); }); }
+    function apply(scroll) {
+      var D = days();
+      if (!D.length) { nav.style.display = "none"; wrap.classList.remove("done"); return; }
+      nav.style.display = "";
+      idx = Math.min(Math.max(idx, 0), D.length - 1);
+      D.forEach(function (c, i) {
+        c.classList.toggle("cur", i === idx);
+        [].forEach.call(c.querySelectorAll("p"), function (p) {
+          p.classList.toggle("lbl", /^(Việc hôm nay|Làm theo các bước|Ảnh cần chụp)\s*:?$/i.test(p.textContent.trim()));
+        });
+      });
+      wrap.classList.toggle("done", D[idx].classList.contains("ok"));
+      count.textContent = "Ngày " + (idx + 1) + " / " + D.length;
+      bPrev.disabled = idx === 0;
+      bNext.disabled = idx === D.length - 1;
+      if (scroll) {
+        var top = wrap.getBoundingClientRect().top;
+        if (top < 80) window.scrollTo({ top: top + window.pageYOffset - 90, behavior: "smooth" });
+      }
+    }
+    bPrev.addEventListener("click", function () { idx--; apply(true); });
+    bNext.addEventListener("click", function () { idx++; apply(true); });
+    if (window.MutationObserver) new MutationObserver(function () { apply(false); }).observe(chd, { childList: true });
+    /* tích "đã hoàn thành" làm đổi viền khung ngay lập tức */
+    chd.addEventListener("change", function () { setTimeout(function () { apply(false); }, 0); });
+    apply(false);
+  }
+
   function mount() {
+    dayViewer();
     var book = document.querySelector("#hoc-lieu-so .book");
     if (book) {
       var r1 = Reader();
