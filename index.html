@@ -70,7 +70,7 @@ h2{font-size:clamp(22px,4vw,32px);color:var(--navy);margin:0 0 8px}
 .bar{height:10px;background:var(--line);border-radius:999px;overflow:hidden}.bar i{display:block;height:100%;background:#0672E1;transition:width .3s}
 .stat{text-align:center}.stat b{display:block;font-size:30px;color:var(--navy)}.stat span{color:var(--mute);font-size:14px}
 .note{background:var(--soft);border-left:4px solid var(--amber);border-radius:10px;padding:10px 14px;font-size:14px;color:var(--ink);margin-top:14px}
-.sos{background:#FB9586;color:#fff;border-radius:16px;padding:20px}
+.sos{background:#FFC72C;color:#fff;border-radius:16px;padding:20px}
 .sos b{font-size:26px}
 footer{background:#0F2A6B;color:#DCE6FF;padding:34px 0}
 footer a{color:#fff}
@@ -117,21 +117,21 @@ a.vid{text-decoration:none}
 /* ===== BẢNG MÀU MỚI =====
    Màu nền chính  #0672E1 (xanh)
    Màu phối       #FEFEFE (trắng)
-   Màu nhấn       #FB9586 (cam hồng)  */
+   Màu nhấn       #FFC72C (vàng)  */
 :root,:root:not([data-theme="light"]),:root[data-theme="dark"]{
   color-scheme:light;
   --brand:#0672E1;--brand-ink:#FEFEFE;
-  --peach:#FB9586;--peach-ink:#2B0E09;
+  --peach:#FFC72C;--peach-ink:#1F1300;
   --bg:#EAF3FD;--surface:#FEFEFE;--soft:#EAF3FD;
   --ink:#0B1F3A;--mute:#40536F;--line:#CFE0F5;
   --blue:#0563C9;--navy:#0B3C7A;
-  --cyan:#FB9586;--amber:#FB9586;--on-amber:#2B0E09;
+  --cyan:#FFC72C;--amber:#FFC72C;--on-amber:#1F1300;
   --on:#FEFEFE;--on-h:#FEFEFE;
 }
 body{background:#0672E1}
 
 /* Vòng focus rõ ràng cho cả nền xanh lẫn nền trắng */
-a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:2px solid #0B1F3A;outline-offset:2px;box-shadow:0 0 0 5px #FB9586}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:2px solid #0B1F3A;outline-offset:2px;box-shadow:0 0 0 5px #FFC72C}
 
 /* ---------- Thanh đầu trang ---------- */
 header{background:#FEFEFE;box-shadow:0 2px 12px rgba(2,40,90,.18)}
@@ -181,7 +181,7 @@ main section:not([style]) .wrap > .row > .btn.line:hover{background:rgba(254,254
 .fc .b .hint{color:#FEFEFE}
 .day .dn{background:var(--peach);color:var(--peach-ink)}
 .bar i{background:#0672E1}
-.sos{background:#FB9586;color:var(--peach-ink)}
+.sos{background:#FFC72C;color:var(--peach-ink)}
 
 /* ---------- Chatbot ---------- */
 .ph{background:var(--brand);color:#FEFEFE}
@@ -810,14 +810,14 @@ function badgePng(){
   g.addColorStop(0,"#0672E1");g.addColorStop(.6,"#0563C9");g.addColorStop(1,"#03438C");x.fillStyle=g;x.fillRect(0,0,800,520);
   x.strokeStyle="rgba(255,255,255,.35)";x.lineWidth=3;x.strokeRect(18,18,764,484);
   x.beginPath();x.moveTo(400,40);x.lineTo(470,66);x.lineTo(470,120);x.quadraticCurveTo(470,168,400,196);x.quadraticCurveTo(330,168,330,120);x.lineTo(330,66);x.closePath();
-  x.fillStyle=full?"#FB9586":"#FEFEFE";x.fill();x.textAlign="center";
-  if(full){x.lineWidth=10;x.strokeStyle="#2B0E09";x.lineCap="round";x.lineJoin="round";x.beginPath();x.moveTo(370,112);x.lineTo(393,136);x.lineTo(434,90);x.stroke()}
+  x.fillStyle=full?"#FFC72C":"#FEFEFE";x.fill();x.textAlign="center";
+  if(full){x.lineWidth=10;x.strokeStyle="#1F1300";x.lineCap="round";x.lineJoin="round";x.beginPath();x.moveTo(370,112);x.lineTo(393,136);x.lineTo(434,90);x.stroke()}
   else{x.fillStyle="#0563C9";x.font="700 40px sans-serif";x.fillText(k+"/"+n,400,134)}
   x.fillStyle="#fff";x.font="700 44px sans-serif";x.fillText(full?"SỨ GIẢ AN TOÀN MẠNG":"GIẤY CHỨNG NHẬN THAM GIA",400,262);
   x.font="26px sans-serif";x.fillText(full?"Đã hoàn thành đủ "+n+"/"+n+" ngày thử thách":"Đã hoàn thành "+k+"/"+n+" ngày thử thách",400,306);
   var gap=Math.min(44,640/Math.max(n,1)),x0=400-(n-1)*gap/2;
-  D.forEach(function(d,i){var o=d.classList.contains("ok");x.beginPath();x.arc(x0+i*gap,350,14,0,7);x.fillStyle=o?"#FB9586":"rgba(255,255,255,.25)";x.fill();
-    x.fillStyle=o?"#2B0E09":"#fff";x.font="700 15px sans-serif";x.fillText(String(i+1),x0+i*gap,355)});
+  D.forEach(function(d,i){var o=d.classList.contains("ok");x.beginPath();x.arc(x0+i*gap,350,14,0,7);x.fillStyle=o?"#FFC72C":"rgba(255,255,255,.25)";x.fill();
+    x.fillStyle=o?"#1F1300":"#fff";x.font="700 15px sans-serif";x.fillText(String(i+1),x0+i*gap,355)});
   x.fillStyle="#fff";x.font="26px sans-serif";x.fillText("Lớp "+cls()+" · "+new Date().toLocaleDateString("vi-VN"),400,408);
   if(!full){x.font="italic 20px sans-serif";x.fillStyle="#EAF1FF";x.fillText("Còn "+(n-k)+" ngày nữa để nhận huy hiệu Sứ giả an toàn mạng",400,446)}
   x.fillStyle="#fff";x.font="20px sans-serif";x.fillText("AN TOÀN MẠNG HỌC ĐƯỜNG · THPT Trường Chinh",400,484);
